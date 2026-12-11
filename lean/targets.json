@@ -24,6 +24,30 @@
           "value": "确定最小群阶。目标要求存在阶为十六的有限阿贝尔 Cayley 宿主，并要求所有容许的宿主阶至少为十六。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal vertices have distance zero in both graphs. Distinct vertices must retain distance one or two as appropriate. For a disconnected host, the connected Petersen image lies in one coset of the generated subgroup. Restricting to that connected component preserves distances and can only decrease host order.",
+        "correspondence": {
+          "conclusion": "The target requires a witness of order sixteen and says every natural number admitting such a witness is at least sixteen. The proof direction is the affirmative equality selected in the manuscript.",
+          "correspondence": "Group cardinality is the quantity minimized. The disjoint-pair graph has the Petersen graph's ten vertices and adjacency. The all-pairs equality is measured in the full host and IsLeast expresses membership and minimality.",
+          "definitions": "Section One defines isometric embedding in terms of graph distance and the host word metric on page two, then minimizes host order on page four. The target uses the disjoint-pair model for the Petersen graph and undirected additive Cayley graphs for hosts.",
+          "hypotheses": "An admissible host has a finite abelian group, a connection set, and an injective vertex map that preserves every pairwise shortest-path distance. All finite abelian group structures and full host graph distances enter the minimum.",
+          "reviewer": "site-review-iz_yDWs1nJbsDdddFMYGWgiLDMF3enahSoxXhPKKrfk",
+          "scope": "The target covers the Petersen problem in Remark Three. The odd-cycle conjecture and the empirical dividend questions are independent. The cited bounds and the binary-dimension result cover narrower claims than the exact-order question.",
+          "source_statement": "Remark Three on page eighteen asks for the exact minimum finite abelian Cayley host order of the Petersen graph. Section Seven on page nineteen repeats the question. The frozen manuscript identifies sixteen as the candidate supplied by a separate computation."
+        },
+        "dependencies": "The target imports Mathlib for simple graphs, extended graph distance, additive Cayley graphs, finite cardinality, and IsLeast. The paper's upper and lower bounds explain the question and are absent from the target's premises.",
+        "domains": "The source vertices are the ten unordered two-element subsets of a five-element set. The host ranges over all finite additive commutative groups, connection sets, and embeddings into the group. Host orders are natural numbers.",
+        "evidence": {
+          "audit_sha256": "b1e4017141581b3a0ba45de8960cf85d9e5d402bf52b73d8567feb38a6ac7d1b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c93ca66c2812b8e9cd4741f37349ea47ea143c3f3262ebe6b26c7cc7b4793dbf"
+        },
+        "nonvacuity": "An isometric host exists by the Clebsch embedding cited in the source. The formal minimum requires an order-sixteen witness, so emptiness of the set of admissible orders cannot satisfy the target.",
+        "preparer": "site-publication-b8e15dcfe305e728e19de73d795bd252acc7432f",
+        "reviewer": "site-review-iz_yDWs1nJbsDdddFMYGWgiLDMF3enahSoxXhPKKrfk",
+        "source_sha256": "f3044d5d5ba8ebb4cdd0c33cd1a9c08ed9c5aa7ddf9132a51e333533a77777c2",
+        "target_digest": "263dcb4ba508d835e2738d232ca74e2c2d89d7c9f6166ccb77d24c91d9e6ef79"
+      },
       "source": {
         "authors": [
           "Rigobert Fokam Souop",
@@ -35,7 +59,7 @@
         "revision": "b8e15dcfe305e728e19de73d795bd252acc7432f",
         "sha256": "f3044d5d5ba8ebb4cdd0c33cd1a9c08ed9c5aa7ddf9132a51e333533a77777c2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "263dcb4ba508d835e2738d232ca74e2c2d89d7c9f6166ccb77d24c91d9e6ef79"
     }
   }

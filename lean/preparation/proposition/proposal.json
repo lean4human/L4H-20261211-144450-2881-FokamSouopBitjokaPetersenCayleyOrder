@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the model of $P$ whose vertices are the two-element subsets of $\\{1,2,3,4,5\\}$ and whose edges join disjoint subsets.",
+      "id": "petersen-graph",
+      "lean_fragment": "  let petersen : SimpleGraph {A : Finset (Fin 5) // A.card = 2} :=\n    { Adj := fun A B => A ≠ B ∧ Disjoint A.val B.val\n      symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩\n      loopless := ⟨fun _ h => h.1 rfl⟩ }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An admissible triple consists of any finite abelian group $\\Gamma$ written additively, any connection set",
+      "id": "finite-abelian-host",
+      "lean_fragment": "  let admits : ℕ → Prop := fun n =>\n    ∃ (Γ : Type) (finiteΓ : Fintype Γ) (groupΓ : AddCommGroup Γ),\n      @Fintype.card Γ finiteΓ = n ∧\n        (letI : AddCommGroup Γ := groupΓ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The undirected simple graph $\\operatorname{Cay}(\\Gamma,S)$ joins distinct vertices $a,b$ when $b-a\\in S$ or $a-b\\in S$.",
+      "id": "cayley-adjacency",
+      "lean_fragment": "∃ (S : Set Γ) (f : {A : Finset (Fin 5) // A.card = 2} ↪ Γ),\n           ∀ u v, (SimpleGraph.addCayley S).edist (f u) (f v) = petersen.edist u v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and an injection $f\\colon V(P)\\hookrightarrow\\Gamma$.",
+      "id": "injective-vertex-map",
+      "lean_fragment": "∃ (S : Set Γ) (f : {A : Finset (Fin 5) // A.card = 2} ↪ Γ),\n           ∀ u v, (SimpleGraph.addCayley S).edist (f u) (f v) = petersen.edist u v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The injection must satisfy\n$$d_{\\operatorname{Cay}(\\Gamma,S)}(f(u),f(v))=d_P(u,v)\\qquad\\text{for all }u,v\\in V(P).$$\nHere $d$ is the shortest-path distance in the indicated graph.",
+      "id": "all-pairs-isometry",
+      "lean_fragment": "∀ u v, (SimpleGraph.addCayley S).edist (f u) (f v) = petersen.edist u v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "What is the smallest order of a finite abelian group whose Cayley graph contains an isometric copy of the Petersen graph $P$? Write\n$$\\nu(P)=\\min_{(\\Gamma,S,f)}|\\Gamma|,$$\nwhere the minimum is over the admissible triples described below. Fokam Souop and Bitjoka give the bounds $11\\le \\nu(P)\\le 16$ and ask for the exact value. The Lean target states $\\nu(P)=16$, the value obtained by a separate finite enumeration.",
+      "id": "exact-least-order",
+      "lean_fragment": "  exact IsLeast {n : ℕ | admits n} (16 : ℕ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b8e15dcfe305e728e19de73d795bd252acc7432f",
+  "reading": {
+    "en": {
+      "contribution": "The target models the Petersen graph by disjoint pairs and formalizes admissibility using an injective map that preserves every pairwise distance. It states both attainment at order sixteen and a lower bound of sixteen for all admissible hosts.",
+      "credit": "Rigobert Fokam Souop and Laurent Bitjoka ask the question in the first arXiv version, in Remark Three and again in the conclusion. Their lower bound uses their equality criterion and the non-Cayley result cited to McKay and Praeger. They credit their companion manuscript for the Clebsch graph embedding used for the upper bound. A separate finite enumeration supplied the value used for the formal target.",
+      "motivation": "The Petersen graph tests whether a general finite abelian group can host an isometric copy in fewer vertices than the smallest binary host. The authors established lower and upper bounds of eleven and sixteen and asked for the exact minimum.",
+      "statement": "What is the smallest order of a finite abelian group whose Cayley graph contains an isometric copy of the Petersen graph $P$? Write\n$$\\nu(P)=\\min_{(\\Gamma,S,f)}|\\Gamma|,$$\nwhere the minimum is over the admissible triples described below. Fokam Souop and Bitjoka give the bounds $11\\le \\nu(P)\\le 16$ and ask for the exact value. The Lean target states $\\nu(P)=16$, the value obtained by a separate finite enumeration.",
+      "title": "The exact minimum abelian Cayley host order of the Petersen graph"
+    },
+    "zh": {
+      "contribution": "冻结目标用二元子集的不相交关系建模 Petersen 图，要求单射保留每对顶点的距离，并同时刻画十六阶宿主的达到性及所有容许宿主的十六阶下界。",
+      "credit": "Rigobert Fokam Souop 和 Laurent Bitjoka 在第一版 arXiv 预印本的备注三及结论中提出此问。下界使用他们的等号刻画和所引 McKay 与 Praeger 的非 Cayley 性结果。上界依赖他们归于伴随稿的 Clebsch 图嵌入。形式化目标所用的具体值来自另行进行的有限枚举。",
+      "motivation": "Petersen 图提供了一个具体检验，可判断一般有限阿贝尔群是否能以比最小二元宿主更少的顶点等距容纳该图。原作者给出十一和十六的下界与上界，并明确询问精确最小值。",
+      "statement": "求有限阿贝尔 Cayley 图等距容纳 Petersen 图 $P$ 所需的最小群阶。记\n$$\\nu(P)=\\min_{(\\Gamma,S,f)}|\\Gamma|,$$\n其中最小值遍历下文所述的全部三元组。Fokam Souop 和 Bitjoka 给出 $11\\le \\nu(P)\\le 16$，并提出确定精确值的问题。Lean 目标断言 $\\nu(P)=16$，该值由另行进行的有限枚举得出。",
+      "title": "Petersen 图的最小阿贝尔 Cayley 宿主阶"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-144450-2881-FokamSouopBitjokaPetersenCayleyOrder",
+  "review_scope": {
+    "boundary_cases": "Equal vertices have distance zero in both graphs. Distinct vertices must retain distance one or two as appropriate. For a disconnected host, the connected Petersen image lies in one coset of the generated subgroup. Restricting to that connected component preserves distances and can only decrease host order.",
+    "correspondence": {
+      "conclusion": "The target requires a witness of order sixteen and says every natural number admitting such a witness is at least sixteen. The proof direction is the affirmative equality selected in the manuscript.",
+      "correspondence": "Group cardinality is the quantity minimized. The disjoint-pair graph has the Petersen graph's ten vertices and adjacency. The all-pairs equality is measured in the full host and IsLeast expresses membership and minimality.",
+      "definitions": "Section One defines isometric embedding in terms of graph distance and the host word metric on page two, then minimizes host order on page four. The target uses the disjoint-pair model for the Petersen graph and undirected additive Cayley graphs for hosts.",
+      "hypotheses": "An admissible host has a finite abelian group, a connection set, and an injective vertex map that preserves every pairwise shortest-path distance. All finite abelian group structures and full host graph distances enter the minimum.",
+      "reviewer": "site-review-iz_yDWs1nJbsDdddFMYGWgiLDMF3enahSoxXhPKKrfk",
+      "scope": "The target covers the Petersen problem in Remark Three. The odd-cycle conjecture and the empirical dividend questions are independent. The cited bounds and the binary-dimension result cover narrower claims than the exact-order question.",
+      "source_statement": "Remark Three on page eighteen asks for the exact minimum finite abelian Cayley host order of the Petersen graph. Section Seven on page nineteen repeats the question. The frozen manuscript identifies sixteen as the candidate supplied by a separate computation."
+    },
+    "dependencies": "The target imports Mathlib for simple graphs, extended graph distance, additive Cayley graphs, finite cardinality, and IsLeast. The paper's upper and lower bounds explain the question and are absent from the target's premises.",
+    "domains": "The source vertices are the ten unordered two-element subsets of a five-element set. The host ranges over all finite additive commutative groups, connection sets, and embeddings into the group. Host orders are natural numbers.",
+    "nonvacuity": "An isometric host exists by the Clebsch embedding cited in the source. The formal minimum requires an order-sixteen witness, so emptiness of the set of admissible orders cannot satisfy the target.",
+    "preparer": "site-publication-b8e15dcfe305e728e19de73d795bd252acc7432f",
+    "reviewer": "site-review-iz_yDWs1nJbsDdddFMYGWgiLDMF3enahSoxXhPKKrfk",
+    "source_sha256": "f3044d5d5ba8ebb4cdd0c33cd1a9c08ed9c5aa7ddf9132a51e333533a77777c2",
+    "target_digest": "263dcb4ba508d835e2738d232ca74e2c2d89d7c9f6166ccb77d24c91d9e6ef79"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rigobert Fokam Souop",
+      "Laurent Bitjoka"
+    ],
+    "locator": "Section Six, Remark Three, printed and PDF page eighteen. Section Seven on page nineteen repeats the question. Section One on page four defines the minimum host order.",
+    "path": "README.md",
+    "prior_credit": "Rigobert Fokam Souop and Laurent Bitjoka pose the exact-order question in their first arXiv version. Remark Three combines their Theorem Three with the non-Cayley property cited to B. D. McKay and C. E. Praeger for the lower bound. The upper bound uses the Clebsch graph embedding attributed to the companion manuscript. The exact value used for the Lean target comes from a separate finite enumeration prepared for this submission.",
+    "revision": "b8e15dcfe305e728e19de73d795bd252acc7432f",
+    "sha256": "f3044d5d5ba8ebb4cdd0c33cd1a9c08ed9c5aa7ddf9132a51e333533a77777c2"
+  },
+  "source_digest": "f3044d5d5ba8ebb4cdd0c33cd1a9c08ed9c5aa7ddf9132a51e333533a77777c2",
+  "sources": {
+    "README.md": {
+      "sha256": "f3044d5d5ba8ebb4cdd0c33cd1a9c08ed9c5aa7ddf9132a51e333533a77777c2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  let petersen : SimpleGraph {A : Finset (Fin 5) // A.card = 2} :=\n    { Adj := fun A B => A ≠ B ∧ Disjoint A.val B.val\n      symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩\n      loopless := ⟨fun _ h => h.1 rfl⟩ }\n  let admits : ℕ → Prop := fun n =>\n    ∃ (Γ : Type) (finiteΓ : Fintype Γ) (groupΓ : AddCommGroup Γ),\n      @Fintype.card Γ finiteΓ = n ∧\n        (letI : AddCommGroup Γ := groupΓ\n         ∃ (S : Set Γ) (f : {A : Finset (Fin 5) // A.card = 2} ↪ Γ),\n           ∀ u v, (SimpleGraph.addCayley S).edist (f u) (f v) = petersen.edist u v)\n  exact IsLeast {n : ℕ | admits n} (16 : ℕ)\n",
+    "state": "preparing",
+    "target_digest": "263dcb4ba508d835e2738d232ca74e2c2d89d7c9f6166ccb77d24c91d9e6ef79"
+  },
+  "target_id": "proposition"
+}
