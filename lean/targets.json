@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-144450-2881-FokamSouopBitjokaPetersenCayleyOrder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "What is the smallest order of a finite abelian group whose Cayley graph contains an isometric copy of the Petersen graph $P$? Write\n$$\\nu(P)=\\min_{(\\Gamma,S,f)}|\\Gamma|,$$\nwhere the minimum is over the admissible triples described below. Fokam Souop and Bitjoka give the bounds $11\\le \\nu(P)\\le 16$ and ask for the exact value. The Lean target states $\\nu(P)=16$, the value obtained by a separate finite enumeration.",
+          "title": "The exact minimum abelian Cayley host order of the Petersen graph",
+          "value": "Determines the least group order by requiring both an attaining finite abelian Cayley host of order sixteen and a lower bound of sixteen for every admissible host."
+        },
+        "zh": {
+          "statement": "求有限阿贝尔 Cayley 图等距容纳 Petersen 图 $P$ 所需的最小群阶。记\n$$\\nu(P)=\\min_{(\\Gamma,S,f)}|\\Gamma|,$$\n其中最小值遍历下文所述的全部三元组。Fokam Souop 和 Bitjoka 给出 $11\\le \\nu(P)\\le 16$，并提出确定精确值的问题。Lean 目标断言 $\\nu(P)=16$，该值由另行进行的有限枚举得出。",
+          "title": "Petersen 图的最小阿贝尔 Cayley 宿主阶",
+          "value": "确定最小群阶。目标要求存在阶为十六的有限阿贝尔 Cayley 宿主，并要求所有容许的宿主阶至少为十六。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rigobert Fokam Souop",
+          "Laurent Bitjoka"
+        ],
+        "locator": "Section Six, Remark Three, printed and PDF page eighteen. Section Seven on page nineteen repeats the question. Section One on page four defines the minimum host order.",
+        "path": "README.md",
+        "prior_credit": "Rigobert Fokam Souop and Laurent Bitjoka pose the exact-order question in their first arXiv version. Remark Three combines their Theorem Three with the non-Cayley property cited to B. D. McKay and C. E. Praeger for the lower bound. The upper bound uses the Clebsch graph embedding attributed to the companion manuscript. The exact value used for the Lean target comes from a separate finite enumeration prepared for this submission.",
+        "revision": "b8e15dcfe305e728e19de73d795bd252acc7432f",
+        "sha256": "f3044d5d5ba8ebb4cdd0c33cd1a9c08ed9c5aa7ddf9132a51e333533a77777c2"
+      },
+      "state": "preparing",
+      "target_digest": "263dcb4ba508d835e2738d232ca74e2c2d89d7c9f6166ccb77d24c91d9e6ef79"
+    }
+  }
 }
